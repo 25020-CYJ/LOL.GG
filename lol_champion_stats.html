@@ -1,0 +1,299 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary);font-size:14px}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.hdr-left{display:flex;align-items:center;gap:10px}
+.logo{font-size:16px;font-weight:500;letter-spacing:.02em}
+.patch-badge{font-size:11px;background:var(--color-background-info);color:var(--color-text-info);padding:2px 8px;border-radius:10px;font-weight:500}
+.search-box{display:flex;align-items:center;gap:6px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:5px 10px}
+.search-box input{background:none;border:none;outline:none;font-size:13px;color:var(--color-text-primary);width:130px}
+.tabs{display:flex;gap:2px;padding:10px 16px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.tab{padding:7px 14px;font-size:13px;cursor:pointer;border-radius:var(--border-radius-md) var(--border-radius-md) 0 0;color:var(--color-text-secondary);border:0.5px solid transparent;border-bottom:none}
+.tab.active{background:var(--color-background-primary);border-color:var(--color-border-tertiary);color:var(--color-text-primary);font-weight:500;margin-bottom:-0.5px}
+.tab:hover:not(.active){background:var(--color-background-secondary)}
+.controls{display:flex;align-items:center;gap:8px;padding:12px 16px;flex-wrap:wrap}
+.role-btn{padding:4px 12px;border-radius:20px;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-secondary);font-size:12px;cursor:pointer;font-weight:500}
+.role-btn.active{background:var(--color-text-primary);color:var(--color-background-primary);border-color:var(--color-text-primary)}
+.sort-select{border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:4px 8px;font-size:12px;color:var(--color-text-primary);background:var(--color-background-primary);cursor:pointer;margin-left:auto}
+.champ-table{width:100%;border-collapse:collapse}
+.champ-table th{text-align:left;font-size:11px;font-weight:500;color:var(--color-text-tertiary);padding:6px 16px;border-bottom:0.5px solid var(--color-border-tertiary);letter-spacing:.06em;cursor:pointer;user-select:none}
+.champ-table th:hover{color:var(--color-text-secondary)}
+.champ-table td{padding:10px 16px;border-bottom:0.5px solid var(--color-border-tertiary);vertical-align:middle}
+.champ-row{cursor:pointer}
+.champ-row:hover td{background:var(--color-background-secondary)}
+.champ-row:last-child td{border-bottom:none}
+.rank-num{font-size:12px;color:var(--color-text-tertiary);width:28px}
+.champ-icon{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;flex-shrink:0}
+.champ-name-col{display:flex;align-items:center;gap:10px}
+.champ-name{font-size:13px;font-weight:500}
+.champ-role{font-size:11px;color:var(--color-text-tertiary)}
+.tier-badge{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:4px;font-size:11px;font-weight:500}
+.tier-s{background:#EEEDFE;color:#3C3489}
+.tier-a{background:#E1F5EE;color:#085041}
+.tier-b{background:#E6F1FB;color:#0C447C}
+.tier-c{background:#FAEEDA;color:#633806}
+.wr-bar-wrap{display:flex;align-items:center;gap:8px}
+.wr-bar{height:4px;border-radius:2px;background:var(--color-border-tertiary);width:80px;overflow:hidden}
+.wr-fill{height:100%;border-radius:2px}
+.wr-val{font-size:13px;font-weight:500;min-width:40px}
+.wr-high{color:#085041}
+.wr-mid{color:var(--color-text-primary)}
+.wr-low{color:#A32D2D}
+.pr-val{font-size:13px;color:var(--color-text-secondary)}
+.detail-panel{padding:16px;border-top:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.detail-stat{background:var(--color-background-primary);border-radius:var(--border-radius-md);padding:10px 12px;border:0.5px solid var(--color-border-tertiary)}
+.detail-stat-val{font-size:20px;font-weight:500}
+.detail-stat-lbl{font-size:11px;color:var(--color-text-tertiary);margin-top:2px}
+.build-section{margin-top:4px}
+.build-label{font-size:11px;font-weight:500;color:var(--color-text-tertiary);letter-spacing:.07em;margin-bottom:8px}
+.items-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.item-box{width:38px;height:38px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);cursor:default;position:relative}
+.item-box:hover .item-tip{display:block}
+.item-tip{display:none;position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);background:var(--color-text-primary);color:var(--color-background-primary);font-size:11px;padding:3px 8px;border-radius:4px;white-space:nowrap;z-index:10;pointer-events:none}
+.rune-row{display:flex;gap:8px;flex-wrap:wrap}
+.rune-chip{display:flex;align-items:center;gap:4px;font-size:11px;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:20px;padding:3px 10px}
+.skill-row{display:flex;gap:6px}
+.skill-box{width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;background:var(--color-background-info);color:var(--color-text-info);border:0.5px solid var(--color-border-info)}
+.arrow-icon{color:var(--color-text-tertiary);font-size:12px;align-self:center}
+.empty-msg{text-align:center;padding:40px;color:var(--color-text-tertiary);font-size:13px}
+</style>
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden">롤 챔피언 티어, 승률, 픽률, 아이템 빌드 통계 사이트 (패치 26.10 기준)</h2>
+
+<div style="border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;background:var(--color-background-primary)">
+
+<div class="hdr">
+  <div class="hdr-left">
+    <span class="logo"><i class="ti ti-sword" style="font-size:18px;vertical-align:-3px;margin-right:6px" aria-hidden="true"></i>LoL Stats</span>
+    <span class="patch-badge">패치 26.10</span>
+  </div>
+  <div class="search-box">
+    <i class="ti ti-search" style="font-size:14px;color:var(--color-text-tertiary)" aria-hidden="true"></i>
+    <input type="text" placeholder="챔피언 검색..." id="search" oninput="renderTable()">
+  </div>
+</div>
+
+<div class="tabs" id="tabs">
+  <div class="tab active" onclick="setTab('tier')">티어 목록</div>
+  <div class="tab" onclick="setTab('winrate')">승률 랭킹</div>
+  <div class="tab" onclick="setTab('pickrate')">픽률 랭킹</div>
+</div>
+
+<div class="controls">
+  <button class="role-btn active" onclick="setRole('전체')">전체</button>
+  <button class="role-btn" onclick="setRole('탑')">탑</button>
+  <button class="role-btn" onclick="setRole('정글')">정글</button>
+  <button class="role-btn" onclick="setRole('미드')">미드</button>
+  <button class="role-btn" onclick="setRole('원딜')">원딜</button>
+  <button class="role-btn" onclick="setRole('서포터')">서포터</button>
+  <select class="sort-select" onchange="setSort(this.value)" id="sort-select">
+    <option value="tier">티어순</option>
+    <option value="wr">승률순</option>
+    <option value="pr">픽률순</option>
+  </select>
+</div>
+
+<table class="champ-table">
+  <thead>
+    <tr>
+      <th style="width:32px">#</th>
+      <th>챔피언</th>
+      <th style="width:50px">티어</th>
+      <th style="width:160px" onclick="setSort('wr')" title="승률순 정렬">승률 <i class="ti ti-chevron-down" style="font-size:10px" aria-hidden="true"></i></th>
+      <th style="width:80px" onclick="setSort('pr')" title="픽률순 정렬">픽률 <i class="ti ti-chevron-down" style="font-size:10px" aria-hidden="true"></i></th>
+      <th style="width:40px"></th>
+    </tr>
+  </thead>
+  <tbody id="champ-body"></tbody>
+</table>
+
+<div id="detail-panel" style="display:none"></div>
+
+</div>
+
+<script>
+const CHAMPS = [
+  {name:'케인',role:'정글',tier:'S',wr:54.2,pr:8.1,icon:'⚔️',color:'#EEEDFE',tc:'#3C3489',
+   items:['거신의 힘','삼위일체','죽음의 춤','가고일 석판갑옷','굶주린 히드라'],
+   runes:['정복자','승전보','전설: 민첩성','마지막 저항'],skills:['Q','W','E','Q','Q']},
+  {name:'브라움',role:'서포터',tier:'S',wr:53.8,pr:6.4,icon:'🛡️',color:'#E6F1FB',tc:'#0C447C',
+   items:['밴들파이프','랩터 망토','가고일 석판갑옷','수호천사'],
+   runes:['여진','생명의 샘','뼈 방패','과잉성장'],skills:['W','Q','E','Q','Q']},
+  {name:'잭스',role:'탑',tier:'S',wr:53.1,pr:9.2,icon:'🏺',color:'#EEEDFE',tc:'#3C3489',
+   items:['거신의 힘','삼위일체','죽음의 춤','수호천사','스테락의 도전'],
+   runes:['정복자','승전보','전설: 민첩성','마지막 저항'],skills:['E','Q','W','Q','Q']},
+  {name:'스웨인',role:'서포터',tier:'S',wr:57.9,pr:1.2,icon:'🦅',color:'#EEEDFE',tc:'#3C3489',
+   items:['세라핀의 껴안기','심연의 가면','라바돈의 죽음모자','존야의 모래시계'],
+   runes:['절도','피의 맛','좀비 와드','탐욕스러운 사냥꾼'],skills:['Q','E','W','Q','R']},
+  {name:'카이사',role:'원딜',tier:'A',wr:52.4,pr:12.3,icon:'💜',color:'#E1F5EE',tc:'#085041',
+   items:['구인수의 격노검','마법사의 신발','어둠의 수확','나시르의 치아','공허 지팡이'],
+   runes:['첫 번째 공격','신속','전설: 혈선','최후의 일격'],skills:['W','Q','E','Q','Q']},
+  {name:'빅토르',role:'미드',tier:'A',wr:52.1,pr:7.8,icon:'⚙️',color:'#E1F5EE',tc:'#085041',
+   items:['루덴의 폭풍','라바돈의 죽음모자','공허 지팡이','존야의 모래시계'],
+   runes:['전기충격','불안한 존재','눈알 수집가','탐욕스러운 사냥꾼'],skills:['Q','E','W','E','E']},
+  {name:'리 신',role:'정글',tier:'A',wr:50.8,pr:11.5,icon:'🥊',color:'#E1F5EE',tc:'#085041',
+   items:['신발','거신의 힘','블랙 클리버','죽음의 춤','가고일 석판갑옷'],
+   runes:['정복자','승전보','전설: 끈기','마지막 저항'],skills:['Q','W','E','Q','Q']},
+  {name:'징크스',role:'원딜',tier:'A',wr:51.6,pr:10.7,icon:'💥',color:'#E1F5EE',tc:'#085041',
+   items:['크라켄 학살자','구인수의 격노검','피의 칼날','나시르의 치아'],
+   runes:['첫 번째 공격','신속','전설: 혈선','최후의 일격'],skills:['Q','W','E','Q','Q']},
+  {name:'말파이트',role:'정글',tier:'A',wr:52.7,pr:5.3,icon:'🪨',color:'#E1F5EE',tc:'#085041',
+   items:['선파이어 방패','보미의 방패','가고일 석판갑옷','오메가 드라이브'],
+   runes:['여진','생명의 샘','뼈 방패','과잉성장'],skills:['W','Q','E','Q','R']},
+  {name:'야스오',role:'미드',tier:'B',wr:49.3,pr:13.4,icon:'🌪️',color:'#E6F1FB',tc:'#0C447C',
+   items:['신화 아이템','세릴다의 원한','죽음의 춤','수호천사'],
+   runes:['정복자','승전보','전설: 민첩성','마지막 저항'],skills:['Q','E','W','Q','Q']},
+  {name:'갱플랭크',role:'탑',tier:'B',wr:50.4,pr:4.6,icon:'🏴‍☠️',color:'#E6F1FB',tc:'#0C447C',
+   items:['트리니티 포스','세릴다의 원한','모탈 리마인더','수호천사'],
+   runes:['정복자','승전보','전설: 민첩성','쿠키와 배달'],skills:['Q','W','E','Q','Q']},
+  {name:'케넨',role:'탑',tier:'B',wr:51.2,pr:3.9,icon:'⚡',color:'#E6F1FB',tc:'#0C447C',
+   items:['리안드리의 고통','라바돈의 죽음모자','존야의 모래시계','공허 지팡이'],
+   runes:['전기충격','불안한 존재','눈알 수집가','탐욕스러운 사냥꾼'],skills:['W','Q','E','Q','R']},
+  {name:'쓰레쉬',role:'서포터',tier:'B',wr:50.1,pr:8.6,icon:'⛓️',color:'#E6F1FB',tc:'#0C447C',
+   items:['렐의 도전','케넨의 폭풍','밴들파이프','랩터 망토'],
+   runes:['여진','생명의 샘','뼈 방패','과잉성장'],skills:['Q','W','E','Q','R']},
+  {name:'아무무',role:'정글',tier:'B',wr:51.9,pr:6.1,icon:'😢',color:'#E6F1FB',tc:'#0C447C',
+   items:['선파이어 방패','썬파이어 방패','가고일 석판갑옷','보미의 방패'],
+   runes:['여진','생명의 샘','뼈 방패','과잉성장'],skills:['Q','E','W','Q','R']},
+  {name:'룸블',role:'탑',tier:'A',wr:52.8,pr:3.1,icon:'🔥',color:'#E1F5EE',tc:'#085041',
+   items:['리안드리의 고통','조각난 여왕','존야의 모래시계','라바돈의 죽음모자'],
+   runes:['마법화염','불안한 존재','눈알 수집가','욕망 사냥꾼'],skills:['Q','E','W','Q','R']},
+  {name:'미스 포츈',role:'원딜',tier:'A',wr:52.0,pr:9.4,icon:'🔫',color:'#E1F5EE',tc:'#085041',
+   items:['크라켄 학살자','게일포스','모탈 리마인더','피의 칼날'],
+   runes:['첫 번째 공격','신속','전설: 혈선','최후의 일격'],skills:['Q','W','E','Q','R']},
+  {name:'오리아나',role:'미드',tier:'B',wr:50.5,pr:5.9,icon:'⚽',color:'#E6F1FB',tc:'#0C447C',
+   items:['루덴의 폭풍','존야의 모래시계','라바돈의 죽음모자','공허 지팡이'],
+   runes:['소환 아이비','마법화염','눈알 수집가','욕망 사냥꾼'],skills:['Q','W','E','Q','R']},
+  {name:'루시안',role:'원딜',tier:'A',wr:51.3,pr:7.2,icon:'🔦',color:'#E1F5EE',tc:'#085041',
+   items:['구인수의 격노검','크라켄 학살자','피의 칼날','나시르의 치아'],
+   runes:['정복자','승전보','전설: 혈선','최후의 일격'],skills:['Q','E','W','Q','Q']},
+  {name:'케이틀린',role:'원딜',tier:'B',wr:50.9,pr:8.8,icon:'🎯',color:'#E6F1FB',tc:'#0C447C',
+   items:['마법광학 장치 C44','구인수의 격노검','모탈 리마인더','피의 칼날'],
+   runes:['첫 번째 공격','신속','전설: 혈선','최후의 일격'],skills:['Q','W','E','Q','Q']},
+  {name:'노틸러스',role:'서포터',tier:'A',wr:52.3,pr:7.1,icon:'⚓',color:'#E1F5EE',tc:'#085041',
+   items:['밴들파이프','랩터 망토','가고일 석판갑옷','아가시온의 안식처'],
+   runes:['여진','생명의 샘','뼈 방패','과잉성장'],skills:['Q','W','E','Q','R']},
+];
+
+const TIER_ORDER = {S:0,A:1,B:2,C:3};
+const WR_COLORS = {high:'#1D9E75',mid:'#888780',low:'#E24B4A'};
+
+let currentTab = 'tier';
+let currentRole = '전체';
+let sortBy = 'tier';
+let openChamp = null;
+
+function setTab(t){
+  currentTab=t;
+  document.querySelectorAll('.tab').forEach((el,i)=>{
+    el.classList.toggle('active', ['tier','winrate','pickrate'][i]===t);
+  });
+  if(t==='winrate') sortBy='wr';
+  else if(t==='pickrate') sortBy='pr';
+  else sortBy='tier';
+  document.getElementById('sort-select').value=sortBy;
+  openChamp=null;
+  renderTable();
+}
+
+function setRole(r){
+  currentRole=r;
+  document.querySelectorAll('.role-btn').forEach(el=>el.classList.toggle('active',el.textContent===r));
+  openChamp=null;
+  renderTable();
+}
+
+function setSort(s){
+  sortBy=s;
+  document.getElementById('sort-select').value=s;
+  renderTable();
+}
+
+function getWrClass(wr){
+  if(wr>=53) return 'wr-high';
+  if(wr<=49) return 'wr-low';
+  return 'wr-mid';
+}
+function getWrFill(wr){
+  if(wr>=53) return WR_COLORS.high;
+  if(wr<=49) return WR_COLORS.low;
+  return WR_COLORS.mid;
+}
+
+function renderTable(){
+  const q = document.getElementById('search').value.toLowerCase();
+  let data = CHAMPS.filter(c=>{
+    if(currentRole!=='전체' && c.role!==currentRole) return false;
+    if(q && !c.name.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  data.sort((a,b)=>{
+    if(sortBy==='wr') return b.wr-a.wr;
+    if(sortBy==='pr') return b.pr-a.pr;
+    return TIER_ORDER[a.tier]-TIER_ORDER[b.tier]||(b.wr-a.wr);
+  });
+
+  const tbody = document.getElementById('champ-body');
+  if(data.length===0){
+    tbody.innerHTML=`<tr><td colspan="6" class="empty-msg"><i class="ti ti-mood-empty" aria-hidden="true"></i><br>챔피언을 찾을 수 없어요</td></tr>`;
+    document.getElementById('detail-panel').style.display='none';
+    return;
+  }
+  tbody.innerHTML = data.map((c,i)=>{
+    const isOpen = openChamp===c.name;
+    const wrClass = getWrClass(c.wr);
+    const wrPct = Math.round(((c.wr-44)/16)*100);
+    return `<tr class="champ-row" onclick="toggleDetail('${c.name}')">
+      <td><span class="rank-num">${i+1}</span></td>
+      <td>
+        <div class="champ-name-col">
+          <div class="champ-icon" style="background:${c.color};color:${c.tc}">${c.icon}</div>
+          <div><div class="champ-name">${c.name}</div><div class="champ-role">${c.role}</div></div>
+        </div>
+      </td>
+      <td><span class="tier-badge tier-${c.tier.toLowerCase()}">${c.tier}</span></td>
+      <td>
+        <div class="wr-bar-wrap">
+          <div class="wr-bar"><div class="wr-fill" style="width:${wrPct}%;background:${getWrFill(c.wr)}"></div></div>
+          <span class="wr-val ${wrClass}">${c.wr.toFixed(1)}%</span>
+        </div>
+      </td>
+      <td><span class="pr-val">${c.pr.toFixed(1)}%</span></td>
+      <td style="color:var(--color-text-tertiary);font-size:12px">${isOpen?'▲':'▼'}</td>
+    </tr>
+    ${isOpen ? `<tr><td colspan="6" style="padding:0">${buildDetailHTML(c)}</td></tr>` : ''}`;
+  }).join('');
+}
+
+function buildDetailHTML(c){
+  return `<div class="detail-panel">
+    <div class="detail-grid">
+      <div class="detail-stat">
+        <div class="detail-stat-val ${getWrClass(c.wr)}">${c.wr.toFixed(1)}%</div>
+        <div class="detail-stat-lbl">승률</div>
+      </div>
+      <div class="detail-stat">
+        <div class="detail-stat-val">${c.pr.toFixed(1)}%</div>
+        <div class="detail-stat-lbl">픽률</div>
+      </div>
+    </div>
+    <div class="build-section">
+      <div class="build-label">추천 아이템 빌드</div>
+      <div class="items-row">${c.items.map((item,idx)=>`<div class="item-box" title="${item}"><span style="font-size:11px;text-align:center;color:var(--color-text-secondary);line-height:1.2;padding:1px">${item.length>5?item.slice(0,5)+'..':item}</span></div>`).join('<span class="arrow-icon">›</span>')}</div>
+      <div class="build-label">스킬 맥스 순서</div>
+      <div class="skill-row" style="margin-bottom:12px">${c.skills.map((s,i)=>`<div class="skill-box">${s}</div>${i<c.skills.length-1?'<span class="arrow-icon">›</span>':''}`).join('')}</div>
+      <div class="build-label">핵심 룬</div>
+      <div class="rune-row">${c.runes.map(r=>`<span class="rune-chip"><i class="ti ti-diamond" style="font-size:10px;color:var(--color-text-tertiary)" aria-hidden="true"></i>${r}</span>`).join('')}</div>
+    </div>
+  </div>`;
+}
+
+function toggleDetail(name){
+  openChamp = openChamp===name ? null : name;
+  renderTable();
+}
+
+renderTable();
+</script>
